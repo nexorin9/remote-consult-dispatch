@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "remote-consult-dispatch"
+version = "0.1.0"
+description = "远程会诊受理派单系统 —— 桌面常驻小工具：把基层粘贴的病情简介跑成固定列会诊要素表，人工确认后一次写回区域远程会诊平台"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "远程医学中心信息科" }]
+keywords = ["远程会诊", "要素表", "派单", "受理", "PySide6"]
+
+dependencies = [
+    "PySide6>=6.5",
+    "spacy>=3.7",
+    "jieba>=0.42",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+remote-consult-dispatch = "remote_consult_dispatch.__main__:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+remote_consult_dispatch = ["resources/*", "resources/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

@@ -1,0 +1,20 @@
+# 桌面形态依赖（远程会诊受理派单系统）
+# 安装：python -m pip install -r requirements.txt
+# 说明：spacy 与 zh_core_web_sm 为中文分析底座；zh_core_web_sm 需在联网环境单独下载一次，
+#      离线环境可用 python -m spacy download zh_core_web_sm 的离线包或切换到 jieba 兜底后端。
+
+# 桌面界面（主窗口 + 系统托盘 + QTableView）
+PySide6>=6.5
+
+# 中文分析底座：分句 / 分词 / 词性 / 依存 / 实体 + 字符偏移
+spacy>=3.7
+zh_core_web_sm>=3.7.0 ; extra == "spacy-zh"
+
+# 分词兜底后端（spaCy 中文模型不可用时自动接管）
+jieba>=0.42
+
+# 平台 REST 对接与模型网关（业务层只用 httpx，不直接耦合厂商 SDK）
+httpx>=0.27
+
+# 测试
+pytest>=8.0

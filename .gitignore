@@ -1,0 +1,57 @@
+# ---- 凭据与本地配置（严禁入库）----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- 运行时数据 ----
+data/
+logs/
+out/
+tmp/
+temp/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.temp
+
+# ---- Python 运行时 ----
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+pip-wheel-metadata/
+
+# ---- 测试与类型检查缓存 ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage/
+
+# ---- 前端与构建产物（本项目为桌面形态，保留规则以防后续加面板）----
+node_modules/
+.next/
+.nuxt/
+target/
+.vite/
+
+# ---- 编辑器与系统 ----
+.idea/
+.vscode/
+.DS_Store
+
+# ---- round 元数据（不属于发布项目）----
+score.json
+
+# 注意：qrcode.jpg 是 README 关注区块引用的公众号二维码，必须入库，不得排除。
